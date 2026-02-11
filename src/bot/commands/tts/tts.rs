@@ -81,7 +81,7 @@ pub async fn tts(ctx: bot::Context<'_>, #[rest] text: String) -> Result<(), bot:
     tts_play(ctx, text).await
 }
 
-#[poise::command(slash_command, guild_only)]
+#[poise::command(slash_command, guild_only, description = "Reproducir un mensaje")]
 async fn play(ctx: bot::Context<'_>, #[rest] text: String) -> Result<(), bot::Error> {
     tts_play(ctx, text).await
 }

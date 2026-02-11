@@ -4,7 +4,7 @@ use poise::CreateReply;
 use crate::bot;
 use crate::bot::commands::TtsStateExt;
 
-#[poise::command(slash_command, prefix_command, guild_only)]
+#[poise::command(slash_command, prefix_command, guild_only, description = "Terminar la sesión de TTS")]
 pub async fn end(ctx: bot::Context<'_>, user: Option<UserId>) -> Result<(), bot::Error> {
     if !ctx.data().tts.check_same_channel(&ctx).await? {
         return Ok(());

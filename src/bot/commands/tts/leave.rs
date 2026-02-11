@@ -3,7 +3,7 @@ use crate::bot::commands::tts::TtsStateExt;
 use poise::serenity_prelude::CreateEmbed;
 use poise::CreateReply;
 
-#[poise::command(slash_command, prefix_command, guild_only)]
+#[poise::command(slash_command, prefix_command, guild_only, description = "Abandonar el canal de voz")]
 pub async fn leave(ctx: bot::Context<'_>) -> Result<(), bot::Error> {
     let guild_id = ctx.guild().ok_or("No se pudo obtener el guild")?.id;
     let tts = &ctx.data().tts;

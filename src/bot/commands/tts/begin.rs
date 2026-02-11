@@ -4,7 +4,7 @@ use poise::CreateReply;
 use crate::bot;
 use crate::bot::commands::{TtsState, TtsStateExt};
 
-#[poise::command(slash_command, prefix_command, guild_only)]
+#[poise::command(slash_command, prefix_command, guild_only, description = "Unirse al canal de voz")]
 pub async fn begin(ctx: bot::Context<'_>, user: Option<UserId>) -> Result<(), bot::Error> {
     let guild_id = ctx.guild_id().expect("This command is for guild only");
 
